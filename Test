@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top Sales Premium Test</title>
+  <style>
+    :root{
+      --bg:#06111f;
+      --bg2:#0f172a;
+      --card:rgba(15,23,42,.86);
+      --line:rgba(148,163,184,.16);
+      --text:#f8fafc;
+      --muted:#94a3b8;
+      --accent:#22c55e;
+      --accent2:#38bdf8;
+      --accent3:#8b5cf6;
+      --danger:#ef4444;
+      --warning:#f59e0b;
+      --shadow:0 24px 70px rgba(0,0,0,.38);
+      --radius:26px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:Inter,Segoe UI,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 0% 0%, rgba(56,189,248,.16), transparent 26%),
+        radial-gradient(circle at 100% 0%, rgba(34,197,94,.12), transparent 24%),
+        radial-gradient(circle at 50% 100%, rgba(139,92,246,.14), transparent 24%),
+        linear-gradient(135deg,#020617,var(--bg),var(--bg2));
+      padding:18px;
+    }
+
+    .container{
+      width:min(1180px,100%);
+      margin:0 auto;
+    }
+
+    .screen{display:none}
+    .screen.active{display:block}
+
+    .glass{
+      background:var(--card);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      border-radius:32px;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero{
+      overflow:hidden;
+      position:relative;
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(110deg, rgba(34,197,94,.08), transparent 24%),
+        linear-gradient(300deg, rgba(56,189,248,.10), transparent 32%);
+      pointer-events:none;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:24px;
+      padding:28px;
+      position:relative;
+      z-index:1;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:999px;
+      font-weight:800;
+      font-size:.92rem;
+      color:#bbf7d0;
+      background:rgba(34,197,94,.10);
+      border:1px solid rgba(34,197,94,.2);
+      margin-bottom:16px;
+    }
+
+    h1,h2,h3,p{margin:0}
+    h1{
+      font-size:clamp(2.1rem,4vw,4rem);
+      line-height:1.02;
+      letter-spacing:-.04em;
+      margin-bottom:14px;
+      max-width:720px;
+    }
+
+    .lead{
+      color:#dbeafe;
+      line-height:1.75;
+      font-size:1.04rem;
+      max-width:720px;
+      margin-bottom:22px;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:12px;
+      margin-bottom:16px;
+    }
+
+    .stat{
+      background:rgba(2,6,23,.48);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:16px;
+    }
+    .stat strong{
+      display:block;
+      font-size:1.9rem;
+      margin-bottom:4px;
+    }
+    .stat span{
+      color:var(--muted);
+      font-size:.92rem;
+      line-height:1.4;
+    }
+
+    .actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:14px;
+    }
+
+    .btn{
+      border:none;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:15px 20px;
+      border-radius:18px;
+      font:inherit;
+      font-weight:900;
+      cursor:pointer;
+      transition:.2s ease;
+    }
+
+    .btn:hover{
+      transform:translateY(-1px);
+      filter:brightness(1.03);
+    }
+
+    .btn-primary{
+      background:linear-gradient(90deg,var(--accent),#4ade80);
+      color:#052e16;
+      box-shadow:0 10px 30px rgba(34,197,94,.2);
+    }
+
+    .btn-secondary{
+      background:#0b1323;
+      color:#e2e8f0;
+      border:1px solid var(--line);
+    }
+
+    .btn-ghost{
+      background:linear-gradient(90deg,var(--accent2),var(--accent3));
+      color:white;
+    }
+
+    .side{
+      display:grid;
+      gap:14px;
+    }
+
+    .panel{
+      background:rgba(2,6,23,.5);
+      border:1px solid var(--line);
+      border-radius:26px;
+      padding:20px;
+    }
+
+    .panel h3{
+      font-size:1.14rem;
+      margin-bottom:12px;
+    }
+
+    .panel p{
+      color:var(--muted);
+      line-height:1.65;
+      margin-bottom:12px;
+    }
+
+    .list{
+      display:grid;
+      gap:10px;
+    }
+
+    .chip{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      background:rgba(15,23,42,.85);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:12px 14px;
+      font-weight:700;
+      color:#e2e8f0;
+    }
+
+    .chip small{
+      color:var(--muted);
+      font-weight:600;
+    }
+
+    .form-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+
+    .field{
+      display:grid;
+      gap:8px;
+    }
+
+    .field.full{
+      grid-column:1/-1;
+    }
+
+    label{
+      font-size:.95rem;
+      color:#cbd5e1;
+      font-weight:700;
+    }
+
+    input, select, textarea{
+      width:100%;
+      border:1px solid rgba(148,163,184,.18);
+      background:#091221;
+      color:var(--text);
+      border-radius:16px;
+      padding:14px 14px;
+      font:inherit;
+      outline:none;
+    }
+
+    input:focus, select:focus, textarea:focus{
+      border-color:rgba(56,189,248,.45);
+      box-shadow:0 0 0 3px rgba(56,189,248,.12);
+    }
+
+    .note{
+      font-size:.92rem;
+      color:var(--muted);
+      line-height:1.6;
+    }
+
+    .quiz{
+      width:min(900px,100%);
+      margin:0 auto;
+    }
+
+    .quiz-card{
+      overflow:hidden;
+    }
+
+    .topbar{
+      padding:20px 22px 8px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .meta{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .pill{
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(2,6,23,.5);
+      border:1px solid var(--line);
+      color:#dbeafe;
+      font-weight:800;
+      font-size:.94rem;
+    }
+
+    .progress-track{
+      height:8px;
+      background:rgba(148,163,184,.12);
+    }
+
+    .progress-fill{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg,var(--accent2),var(--accent));
+      transition:width .25s ease;
+    }
+
+    .timer.low{
+      color:#fca5a5;
+    }
+
+    .quiz-body{
+      padding:18px 22px 24px;
+    }
+
+    .question-tag{
+      color:#7dd3fc;
+      font-weight:900;
+      margin-bottom:10px;
+      display:inline-block;
+    }
+
+    .question{
+      font-size:clamp(1.4rem,2.5vw,2.1rem);
+      line-height:1.35;
+      letter-spacing:-.02em;
+      margin-bottom:12px;
+    }
+
+    .helper{
+      color:var(--muted);
+      line-height:1.7;
+      margin-bottom:20px;
+    }
+
+    .answers{
+      display:grid;
+      gap:12px;
+    }
+
+    .answer{
+      width:100%;
+      text-align:left;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      padding:16px 18px;
+      border-radius:18px;
+      background:rgba(15,23,42,.88);
+      border:1px solid rgba(148,163,184,.16);
+      color:white;
+      font:inherit;
+      cursor:pointer;
+      transition:.18s ease;
+    }
+
+    .answer:hover{
+      transform:translateY(-1px);
+      border-color:rgba(34,197,94,.35);
+      background:rgba(30,41,59,1);
+    }
+
+    .answer small{
+      color:#cbd5e1;
+      font-size:.92rem;
+    }
+
+    .result-grid{
+      display:grid;
+      gap:20px;
+    }
+
+    .hero-result{
+      display:grid;
+      grid-template-columns:330px 1fr;
+      gap:18px;
+      padding:22px;
+    }
+
+    .score-card{
+      background:rgba(2,6,23,.5);
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:20px;
+      text-align:center;
+    }
+
+    .ring{
+      width:190px;
+      height:190px;
+      margin:0 auto 16px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:
+        radial-gradient(circle at center, rgba(2,6,23,1) 56%, transparent 57%),
+        conic-gradient(var(--accent) var(--deg), rgba(148,163,184,.14) 0);
+      position:relative;
+    }
+    .ring::after{
+      content:"";
+      position:absolute;
+      inset:12px;
+      border-radius:50%;
+      border:1px solid rgba(148,163,184,.12);
+    }
+
+    .ring strong{
+      position:relative;
+      z-index:1;
+      font-size:3rem;
+      letter-spacing:-.05em;
+    }
+
+    .ring span{
+      position:relative;
+      z-index:1;
+      display:block;
+      color:var(--muted);
+      font-size:.92rem;
+      margin-top:6px;
+    }
+
+    .summary{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .summary p{
+      color:#dbeafe;
+      line-height:1.75;
+    }
+
+    .level{
+      display:inline-flex;
+      align-self:flex-start;
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(56,189,248,.12);
+      border:1px solid rgba(56,189,248,.18);
+      color:#bae6fd;
+      font-weight:900;
+      font-size:.92rem;
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:20px;
+    }
+
+    .chart-box,
+    .zones,
+    .bars,
+    .tips,
+    .lead-box{
+      padding:20px;
+    }
+
+    .section-title{
+      margin-bottom:14px;
+      font-size:1.12rem;
+      font-weight:900;
+    }
+
+    .svg-wrap{
+      background:rgba(2,6,23,.45);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:10px;
+      overflow:auto;
+    }
+
+    .zone-list{
+      display:grid;
+      gap:12px;
+    }
+
+    .zone{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:center;
+      padding:14px;
+      border-radius:18px;
+      border:1px solid var(--line);
+      background:rgba(2,6,23,.44);
+    }
+    .zone strong{
+      display:block;
+      margin-bottom:4px;
+    }
+    .zone small{
+      color:var(--muted);
+    }
+
+    .bar-list{
+      display:grid;
+      gap:12px;
+    }
+
+    .bar-row{
+      display:grid;
+      grid-template-columns:190px 1fr 48px;
+      gap:10px;
+      align-items:center;
+    }
+
+    .bar-label{
+      font-weight:800;
+      color:#e2e8f0;
+      font-size:.95rem;
+    }
+
+    .bar-track{
+      height:12px;
+      border-radius:999px;
+      background:rgba(148,163,184,.14);
+      overflow:hidden;
+    }
+
+    .bar-fill{
+      height:100%;
+      width:0%;
+      border-radius:999px;
+      background:linear-gradient(90deg,var(--accent2),var(--accent));
+    }
+
+    .bar-score{
+      text-align:right;
+      color:#cbd5e1;
+      font-weight:800;
+    }
+
+    .tips ul{
+      margin:0;
+      padding-left:20px;
+      color:#e2e8f0;
+      line-height:1.7;
+      display:grid;
+      gap:10px;
+    }
+
+    .lead-box{
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:16px;
+      align-items:center;
+      background:linear-gradient(90deg, rgba(34,197,94,.10), rgba(56,189,248,.10));
+    }
+
+    .lead-box p{
+      color:#dbeafe;
+      line-height:1.7;
+    }
+
+    .footer{
+      margin-top:14px;
+      text-align:center;
+      color:var(--muted);
+      font-size:.92rem;
+    }
+
+    .error{
+      color:#fca5a5;
+      font-size:.92rem;
+      margin-top:6px;
+      display:none;
+    }
+
+    @media (max-width: 980px){
+      .hero-grid,
+      .hero-result,
+      .grid-2,
+      .lead-box{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media (max-width: 760px){
+      .stats,
+      .form-grid{
+        grid-template-columns:1fr;
+      }
+      .bar-row{
+        grid-template-columns:1fr;
+      }
+      h1{
+        font-size:2.3rem;
+      }
+      .hero-grid,
+      .topbar,
+      .quiz-body,
+      .hero-result,
+      .chart-box,
+      .zones,
+      .bars,
+      .tips,
+      .lead-box{
+        padding:18px;
+      }
+      .actions{
+        flex-direction:column;
+      }
+      .btn{
+        width:100%;
+      }
+      .ring{
+        width:155px;
+        height:155px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- INTRO -->
+    <section id="introScreen" class="screen active">
+      <div class="glass hero">
+        <div class="hero-grid">
+          <div>
+            <div class="badge">🔥 Top Sales Premium Test</div>
+            <h1>Sizning sotuvdagi va ichki holatingizni aniqlab beradigan premium test</h1>
+            <p class="lead">
+              Bu test oddiy viktorina emas. U sizning pulga munosabatingiz, ichki intizomingiz,
+              sotuvdagi tayyorgarligingiz, motivatsiyangiz, muhitingiz, odatlaringiz va qo‘rquvlaringizni
+              baholab beradi. Yakunda sizga natija, tavsiyalar va sizga mos yo‘nalish chiqadi.
+            </p>
+
+            <div class="stats">
+              <div class="stat">
+                <strong>81</strong>
+                <span>Savol</span>
+              </div>
+              <div class="stat">
+                <strong>10</strong>
+                <span>Baholash zonasi</span>
+              </div>
+              <div class="stat">
+                <strong>Lead</strong>
+                <span>Ism va telefon yig‘iladi</span>
+              </div>
+              <div class="stat">
+                <strong>CTA</strong>
+                <span>Telegram/WhatsApp ulash</span>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-primary" id="openLeadBtn">Boshlash</button>
+              <button class="btn btn-secondary" id="demoBtn">Demo natija</button>
+            </div>
+          </div>
+
+          <div class="side">
+            <div class="panel">
+              <h3>Saytda nimalar bo‘ladi?</h3>
+              <div class="list">
+                <div class="chip"><span>Lead forma</span><small>Ism · Telefon · Maqsad</small></div>
+                <div class="chip"><span>Premium test</span><small>Timer bilan</small></div>
+                <div class="chip"><span>Natija sahifasi</span><small>Balans va tavsiya</small></div>
+                <div class="chip"><span>Lead yopish</span><small>Telegram / WhatsApp</small></div>
+              </div>
+            </div>
+
+            <div class="panel" id="leadPanel" style="display:none;">
+              <h3>Testni boshlash uchun ma’lumot qoldiring</h3>
+              <p>Bu qismni o‘chirib tashlashingiz ham mumkin. Lekin lead yig‘ish uchun juda foydali.</p>
+
+              <form id="leadForm">
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="name">Ism familiya</label>
+                    <input id="name" type="text" placeholder="Masalan: Murodjon Fayzullayev" />
+                  </div>
+                  <div class="field">
+                    <label for="phone">Telefon raqam</label>
+                    <input id="phone" type="tel" placeholder="+998 90 123 45 67" />
+                  </div>
+                  <div class="field">
+                    <label for="city">Shahar</label>
+                    <input id="city" type="text" placeholder="Toshkent" />
+                  </div>
+                  <div class="field">
+                    <label for="goal">Maqsad</label>
+                    <select id="goal">
+                      <option value="">Tanlang</option>
+                      <option>Sotuvni o‘rganish</option>
+                      <option>Sotuvni oshirish</option>
+                      <option>Jamoa uchun trening</option>
+                      <option>Shaxsiy konsultatsiya</option>
+                    </select>
+                  </div>
+                  <div class="field full">
+                    <label for="note">Qo‘shimcha izoh</label>
+                    <textarea id="note" rows="3" placeholder="Nima bo‘yicha yordam kerak?"></textarea>
+                  </div>
+                </div>
+
+                <div class="error" id="leadError">Iltimos, ism va telefon raqamni kiriting.</div>
+                <p class="note">Natijadan keyin bu ma’lumot asosida sizga tayyor xabar shakllanadi.</p>
+
+                <div class="actions">
+                  <button type="submit" class="btn btn-primary">Testni boshlash</button>
+                  <button type="button" class="btn btn-secondary" id="skipLeadBtn">Lead qismisiz kirish</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer">Kod ichidagi Telegram username va WhatsApp raqamini o‘zingiznikiga almashtirasiz.</div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quizScreen" class="screen">
+      <div class="quiz">
+        <div class="glass quiz-card">
+          <div class="topbar">
+            <div class="meta">
+              <div class="pill" id="progressText">1 / 81</div>
+              <div class="pill" id="categoryText">Pul va faktlar</div>
+            </div>
+            <div class="pill timer" id="timerText">12 soniya</div>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+
+          <div class="quiz-body">
+            <div class="question-tag">📍 Savol diagnostikasi</div>
+            <h2 class="question" id="questionText">Savol yuklanmoqda...</h2>
+            <p class="helper">Sizga eng yaqin javobni tanlang. Har savolga bitta variant belgilanadi.</p>
+
+            <div class="answers" id="answersBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="resultScreen" class="screen">
+      <div class="result-grid">
+        <div class="glass hero-result">
+          <div class="score-card">
+            <div class="ring" id="scoreRing" style="--deg:0deg;">
+              <div>
+                <strong id="overallScore">0.0</strong>
+                <span>10 balldan</span>
+              </div>
+            </div>
+            <div class="pill" id="userBadge">Ism: Mehmon</div>
+          </div>
+
+          <div class="summary">
+            <div class="level" id="levelTag">Rivojlanayotgan daraja</div>
+            <h2 id="summaryTitle">Sizning natijangiz</h2>
+            <p id="summaryDesc">Natija tavsifi shu yerda chiqadi.</p>
+
+            <div class="actions">
+              <button class="btn btn-primary" id="restartBtn">Qayta topshirish</button>
+              <a class="btn btn-secondary" id="telegramBtn" href="#" target="_blank">Telegramga yozish</a>
+              <a class="btn btn-ghost" id="whatsappBtn" href="#" target="_blank">WhatsAppga yozish</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass chart-box">
+            <div class="section-title">Balans g‘ildiragi</div>
+            <div class="svg-wrap">
+              <svg id="radarChart" width="100%" viewBox="0 0 520 420"></svg>
+            </div>
+          </div>
+
+          <div class="glass zones">
+            <div class="section-title">Kuchli va zaif zonalar</div>
+            <div class="zone-list" id="zonesBox"></div>
+          </div>
+        </div>
+
+        <div class="glass bars">
+          <div class="section-title">Barcha sohalar bo‘yicha ball</div>
+          <div class="bar-list" id="barsBox"></div>
+        </div>
+
+        <div class="glass tips">
+          <div class="section-title">Sizga tavsiyalar</div>
+          <ul id="tipsBox"></ul>
+        </div>
+
+        <div class="glass lead-box">
+          <div>
+            <div class="section-title">Lead yopish bloki</div>
+            <p id="leadText">
+              Natijangiz chiqdi. Shu natijaga qarab sizga mos trening yoki konsultatsiya tavsiya qilinadi.
+            </p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" id="leadTelegramBtn" href="#" target="_blank">Telegram</a>
+            <a class="btn btn-ghost" id="leadWhatsappBtn" href="#" target="_blank">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ====== SOZLANADIGAN JOYLAR ======
+    const ADMIN_TELEGRAM_USERNAME = "Topsalesadmin";
+    const ADMIN_WHATSAPP_NUMBER = "998901234567"; // faqat raqam
+    const TIME_PER_QUESTION = 12;
+
+    const categories = [
+      "Pul va faktlar",
+      "Men",
+      "Ko‘nikma va nicha",
+      "G‘alabalar tajribasi",
+      "Oila va ildiz",
+      "Energiya",
+      "Motivatsiya va maqsadlar",
+      "Muhit",
+      "Odatlar",
+      "Qo‘rquvlar"
+    ];
+
+    const categoryDescriptors = {
+      "Pul va faktlar": [
+        "Daromadim va xarajatlarimni aniq bilaman",
+        "Moliyaviy holatim bo‘yicha faktlarga qarab qaror qilaman",
+        "Pul oqimimni nazorat qilaman",
+        "Oylik moliyaviy natijamni yozib boraman",
+        "Daromadimni oshirish yo‘llarini aniq ko‘raman",
+        "Keraksiz xarajatlarni tez payqayman",
+        "Pul topish bo‘yicha javobgarlikni o‘zimga olaman",
+        "Moliyaviy maqsadlarim yozilgan"
+      ],
+      "Men": [
+        "O‘zimning kuchli tomonlarimni yaxshi bilaman",
+        "Ichki intizomim yetarli darajada",
+        "Qaror qabul qilishda ishonchliman",
+        "Bosim ostida ham o‘zimni yo‘qotmayman",
+        "Mas'uliyatdan qochmayman",
+        "O‘zimga bo‘lgan ishonchim mustahkam",
+        "Muammolarni boshqalarga yuklamayman",
+        "Tanqidni o‘sish uchun ishlata olaman"
+      ],
+      "Ko‘nikma va nicha": [
+        "Sotuv ko‘nikmalarim muntazam o‘sib bormoqda",
+        "O‘z yo‘nalishim va nisham aniq",
+        "Mijozni tushunish uchun savollarni to‘g‘ri bera olaman",
+        "Mahsulotim qiymatini tushuntira olaman",
+        "E'tiroz bilan ishlashda o‘zimni erkin his qilaman",
+        "Skriptsiz ham suhbatni boshqara olaman",
+        "O‘z soham bo‘yicha ekspertligim bor",
+        "Taklifim bozorda nimasi bilan kuchli ekanini bilaman"
+      ],
+      "G‘alabalar tajribasi": [
+        "Oldingi yutuqlarim menga kuch beradi",
+        "Kichik natijalarni ham qayd qilib boraman",
+        "Muvaffaqiyatsizlikdan keyin tez tiklanaman",
+        "Yutgan paytlarimni unutmayman",
+        "O‘zimni natija chiqara oladigan odam deb bilaman",
+        "Murakkab vaziyatlarda ham o‘zimga tayana olaman",
+        "Ilgari erishgan natijalarim meni ruhlantiradi",
+        "G‘alabalarimdan tizimli xulosa qilaman"
+      ],
+      "Oila va ildiz": [
+        "Yaqinlarim bilan munosabatim menga kuch beradi",
+        "Oilaviy fonim ishga halal bermaydi",
+        "Uy ichidagi muhitim barqaror",
+        "Yaqinlarim bilan ochiq gaplasha olaman",
+        "Oiladagi masalalarim nazorat ostida",
+        "Emotsional tayanchim bor",
+        "Ildizlarim va qadriyatlarim menga yo‘l ko‘rsatadi",
+        "Uy va ish balansini ushlay olaman"
+      ],
+      "Energiya": [
+        "Kun davomida energiyam yetarli bo‘ladi",
+        "Tongni faol boshlayman",
+        "Tez charchab qolmayman",
+        "Tanaffus va dam olishni bilaman",
+        "Sog‘lig‘imga befarq emasman",
+        "Uyqu rejimim nisbatan joyida",
+        "Stressni boshqarishni bilaman",
+        "Ishda yuqori fokus bilan ishlay olaman"
+      ],
+      "Motivatsiya va maqsadlar": [
+        "Maqsadlarim yozilgan va aniq",
+        "Nega ishlayotganimni yaxshi bilaman",
+        "Qiyin kunlarda ham motivatsiyam so‘nmaydi",
+        "Maqsadim meni ichkaridan tortadi",
+        "Uzun muddatli rejam bor",
+        "Harakatim maqsad bilan bog‘langan",
+        "Katta orzularimni kichik vazifalarga bo‘la olaman",
+        "Maqsadlarim uchun intizom saqlay olaman"
+      ],
+      "Muhit": [
+        "Atrofimdagi odamlar meni o‘sishga undaydi",
+        "Muhitim maqsadlarimga mos",
+        "Meni pastga tortadigan aloqalarni cheklay olaman",
+        "Atrofimda foydali tanishlar bor",
+        "O‘rganadigan davram bor",
+        "Menga kuch beradigan jamoa bilanman",
+        "Yangi imkoniyatlar ko‘proq to‘g‘ri muhitdan keladi",
+        "Muhitim meni kattaroq o‘ylashga majbur qiladi"
+      ],
+      "Odatlar": [
+        "Kun tartibim nisbatan barqaror",
+        "Har kuni foydali odatlarni bajaraman",
+        "Vaqtni bekor sarflab yubormayman",
+        "Vazifalarni oxirigacha yetkazaman",
+        "Telefon va chalg‘ituvchilarni boshqara olaman",
+        "Doimiy o‘qish yoki o‘rganish odatim bor",
+        "Kundalik intizomim natijaga xizmat qiladi",
+        "Reja asosida ishlashga odatlanganman"
+      ],
+      "Qo‘rquvlar": [
+        "Rad javobidan qo‘rqmasdan harakat qilaman",
+        "Xato qilish meni to‘xtatmaydi",
+        "Katta pul so‘rashda qiynalmayman",
+        "Odamlar fikridan ortiqcha cho‘chimayman",
+        "Yangi bosqichga chiqishdan qochmayman",
+        "Noaniqlik bo‘lsa ham harakatni davom ettiraman",
+        "Sahnaga chiqish yoki gapirishdan qattiq qo‘rqmayman",
+        "Muvaffaqiyatsizlik ehtimoli meni muzlatib qo‘ymaydi"
+      ]
+    };
+
+    const answerScale = [
+      { text: "Mutlaqo yo‘q", score: 2, helper: "Bu holat sizda deyarli ishlamaydi" },
+      { text: "Ba'zan", score: 4, helper: "Barqaror emas" },
+      { text: "O‘rtacha", score: 6, helper: "Bor, lekin kuchaytirish kerak" },
+      { text: "Yaxshi", score: 8, helper: "Ko‘p vaziyatda ishlaydi" },
+      { text: "Juda kuchli", score: 10, helper: "Sizning kuchli nuqtangiz" }
+    ];
+
+    const state = {
+      questions: [],
+      current: 0,
+      answers: [],
+      timer: null,
+      timeLeft: TIME_PER_QUESTION,
+      lead: {
+        name: "Mehmon",
+        phone: "",
+        city: "",
+        goal: "",
+        note: ""
+      }
+    };
+
+    function buildQuestions(){
+      const qs = [];
+      categories.forEach(cat => {
+        categoryDescriptors[cat].forEach((text, index) => {
+          qs.push({
+            id: `${cat}-${index+1}`,
+            category: cat,
+            text
+          });
+        });
+      });
+      qs.push({
+        id: "bonus-81",
+        category: "Motivatsiya va maqsadlar",
+        text: "Men keyingi 90 kun ichida natijamni aniq o‘stira olishimga ishonaman"
+      });
+      return qs;
+    }
+
+    function showScreen(id){
+      document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+
+    function startQuiz(){
+      state.questions = buildQuestions();
+      state.current = 0;
+      state.answers = [];
+      state.timeLeft = TIME_PER_QUESTION;
+      showScreen("quizScreen");
+      renderQuestion();
+    }
+
+    function restartQuiz(){
+      clearInterval(state.timer);
+      showScreen("introScreen");
+    }
+
+    function renderQuestion(){
+      const total = state.questions.length;
+      const q = state.questions[state.current];
+
+      document.getElementById("progressText").textContent = `${state.current + 1} / ${total}`;
+      document.getElementById("categoryText").textContent = q.category;
+      document.getElementById("questionText").textContent = q.text;
+      document.getElementById("progressFill").style.width = `${(state.current / total) * 100}%`;
+
+      const box = document.getElementById("answersBox");
+      box.innerHTML = "";
+
+      answerScale.forEach(item => {
+        const btn = document.createElement("button");
+        btn.className = "answer";
+        btn.innerHTML = `<span>${item.text}</span><small>${item.helper}</small>`;
+        btn.onclick = () => submitAnswer(item.score, false);
+        box.appendChild(btn);
+      });
+
+      startTimer();
+    }
+
+    function startTimer(){
+      clearInterval(state.timer);
+      state.timeLeft = TIME_PER_QUESTION;
+      paintTimer();
+
+      state.timer = setInterval(() => {
+        state.timeLeft--;
+        paintTimer();
+
+        if(state.timeLeft <= 0){
+          submitAnswer(4, true);
+        }
+      }, 1000);
+    }
+
+    function paintTimer(){
+      const t = document.getElementById("timerText");
+      t.textContent = `${state.timeLeft} soniya`;
+      t.classList.toggle("low", state.timeLeft <= 4);
+    }
+
+    function submitAnswer(score, timedOut){
+      clearInterval(state.timer);
+      const q = state.questions[state.current];
+
+      state.answers.push({
+        questionId: q.id,
+        category: q.category,
+        score,
+        timedOut
+      });
+
+      state.current++;
+
+      if(state.current < state.questions.length){
+        renderQuestion();
+      }else{
+        showResults();
+      }
+    }
+
+    function getCategoryScores(){
+      const map = {};
+      categories.forEach(cat => map[cat] = []);
+
+      state.answers.forEach(item => {
+        if(!map[item.category]) map[item.category] = [];
+        map[item.category].push(item.score);
+      });
+
+      return categories.map(cat => {
+        const arr = map[cat] || [];
+        const avg = arr.length ? arr.reduce((a,b) => a+b, 0) / arr.length : 0;
+        return {
+          category: cat,
+          average: Number(avg.toFixed(1))
+        };
+      });
+    }
+
+    function summarizeLevel(avg){
+      if(avg >= 8.5){
+        return {
+          tag: "Yuqori daraja",
+          desc: "Sizning ichki tayyorgarligingiz va natija uchun asoslaringiz kuchli. Endi buni sotuv tizimi, kontent va harakat tezligiga aylantirish kerak.",
+          tips: [
+            "Kuchli zonalarni monetizatsiya tizimiga aylantiring",
+            "Zaif 1-2 zonani yopib, umumiy balansni ko‘taring",
+            "Konsultatsiya yoki premium kurs orqali masshtabga chiqing"
+          ]
+        };
+      }
+      if(avg >= 7){
+        return {
+          tag: "Rivojlanayotgan daraja",
+          desc: "Sizda yaxshi baza bor, lekin ayrim ichki va tashqi omillar natijani sekinlashtiryapti. To‘g‘ri yo‘naltirish bilan tez o‘sishingiz mumkin.",
+          tips: [
+            "Eng past 3 ta zonaga 30 kunlik plan tuzing",
+            "Har haftada qayta baholab boring",
+            "Sizga mos sotuv tizimini o‘rnatib oling"
+          ]
+        };
+      }
+      if(avg >= 5.5){
+        return {
+          tag: "Boshlang‘ich o‘sish nuqtasi",
+          desc: "Sizda salohiyat bor, lekin intizom, muhit, energiya yoki qo‘rquvlar natijani ushlab turibdi. Avval asoslarni mustahkamlash kerak.",
+          tips: [
+            "Odat va energiya blokini kuchaytiring",
+            "Muhitni qayta ko‘rib chiqing",
+            "Sotuv va ichki intizom bo‘yicha mentor bilan ishlang"
+          ]
+        };
+      }
+      return {
+        tag: "Restart kerak",
+        desc: "Hozircha sizning ichki tayanchlaringiz barqaror emas. Bu yomon emas — bu qayta yig‘ilish kerakligini ko‘rsatadi. Katta natija asoslardan boshlanadi.",
+        tips: [
+          "Kun tartibi va energiyani birinchi o‘ringa qo‘ying",
+          "Qo‘rquv va tartibsizlikni qisqartiring",
+          "Bosqichma-bosqich o‘sish planini tuzing"
+        ]
+      };
+    }
+
+    function renderBars(scores){
+      const box = document.getElementById("barsBox");
+      box.innerHTML = "";
+
+      scores.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "bar-row";
+        row.innerHTML = `
+          <div class="bar-label">${item.category}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${item.average * 10}%"></div></div>
+          <div class="bar-score">${item.average}</div>
+        `;
+        box.appendChild(row);
+      });
+    }
+
+    function renderZones(scores){
+      const sorted = [...scores].sort((a,b) => a.average - b.average);
+      const weak = sorted.slice(0,3);
+      const strong = [...sorted].reverse().slice(0,3);
+
+      const box = document.getElementById("zonesBox");
+      box.innerHTML = `
+        <div style="color:#fca5a5;font-weight:900;">⚠️ Zaif zonalar</div>
+        ${weak.map(item => `
+          <div class="zone">
+            <div>
+              <strong>${item.category}</strong>
+              <small>Ko‘proq ishlash kerak</small>
+            </div>
+            <div><strong>${item.average}</strong></div>
+          </div>
+        `).join("")}
+
+        <div style="color:#86efac;font-weight:900;margin-top:4px;">✅ Kuchli zonalar</div>
+        ${strong.map(item => `
+          <div class="zone">
+            <div>
+              <strong>${item.category}</strong>
+              <small>Sizni oldinga tortadigan kuch</small>
+            </div>
+            <div><strong>${item.average}</strong></div>
+          </div>
+        `).join("")}
+      `;
+    }
+
+    function polar(cx, cy, r, angle){
+      const rad = (angle - 90) * Math.PI / 180;
+      return {
+        x: cx + r * Math.cos(rad),
+        y: cy + r * Math.sin(rad)
+      };
+    }
+
+    function renderRadar(scores){
+      const svg = document.getElementById("radarChart");
+      const cx = 250, cy = 200, maxR = 130, levels = 5, angleStep = 360 / scores.length;
+      let out = "";
+
+      for(let level=1; level<=levels; level++){
+        const r = (maxR / levels) * level;
+        const pts = scores.map((_, i) => {
+          const p = polar(cx, cy, r, i * angleStep);
+          return `${p.x},${p.y}`;
+        }).join(" ");
+        out += `<polygon points="${pts}" fill="none" stroke="rgba(148,163,184,.18)" stroke-width="1"></polygon>`;
+      }
+
+      scores.forEach((item, i) => {
+        const p = polar(cx, cy, maxR, i * angleStep);
+        out += `<line x1="${cx}" y1="${cy}" x2="${p.x}" y2="${p.y}" stroke="rgba(148,163,184,.18)"></line>`;
+      });
+
+      const resultPts = scores.map((item, i) => {
+        const p = polar(cx, cy, (item.average / 10) * maxR, i * angleStep);
+        return `${p.x},${p.y}`;
+      }).join(" ");
+
+      out += `<polygon points="${resultPts}" fill="rgba(34,197,94,.24)" stroke="rgba(34,197,94,.95)" stroke-width="3"></polygon>`;
+
+      scores.forEach((item, i) => {
+        const p = polar(cx, cy, (item.average / 10) * maxR, i * angleStep);
+        out += `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#86efac"></circle>`;
+      });
+
+      scores.forEach((item, i) => {
+        const p = polar(cx, cy, maxR + 28, i * angleStep);
+        const anchor = p.x < cx - 20 ? "end" : p.x > cx + 20 ? "start" : "middle";
+        out += `<text x="${p.x}" y="${p.y}" fill="#cbd5e1" font-size="13" text-anchor="${anchor}">${item.category}</text>`;
+      });
+
+      svg.innerHTML = out;
+    }
+
+    function buildLeadMessage(avg, weak, strong){
+      return `Assalomu alaykum! Men premium testni topshirdim.%0A%0A` +
+        `👤 Ism: ${encodeURIComponent(state.lead.name || "Mehmon")}%0A` +
+        `📞 Telefon: ${encodeURIComponent(state.lead.phone || "-")}%0A` +
+        `🏙 Shahar: ${encodeURIComponent(state.lead.city || "-")}%0A` +
+        `🎯 Maqsad: ${encodeURIComponent(state.lead.goal || "-")}%0A` +
+        `📝 Izoh: ${encodeURIComponent(state.lead.note || "-")}%0A%0A` +
+        `📊 O'rtacha ball: ${avg}%0A` +
+        `⚠️ Zaif zonalar: ${encodeURIComponent(weak.map(x => x.category + " (" + x.average + ")").join(", "))}%0A` +
+        `✅ Kuchli zonalar: ${encodeURIComponent(strong.map(x => x.category + " (" + x.average + ")").join(", "))}%0A%0A` +
+        `Menga mos kurs yoki konsultatsiya haqida ma'lumot bering.`;
+    }
+
+    function showResults(){
+      showScreen("resultScreen");
+      const scores = getCategoryScores();
+      const avg = Number((scores.reduce((a,b) => a + b.average, 0) / scores.length).toFixed(1));
+      const meta = summarizeLevel(avg);
+      const sorted = [...scores].sort((a,b) => a.average - b.average);
+      const weak = sorted.slice(0,3);
+      const strong = [...sorted].reverse().slice(0,3);
+
+      document.getElementById("overallScore").textContent = avg.toFixed(1);
+      document.getElementById("scoreRing").style.setProperty("--deg", `${avg * 36}deg`);
+      document.getElementById("levelTag").textContent = meta.tag;
+      document.getElementById("summaryTitle").textContent = `${state.lead.name || "Siz"} uchun natija`;
+      document.getElementById("summaryDesc").textContent = meta.desc;
+      document.getElementById("userBadge").textContent = `Ism: ${state.lead.name || "Mehmon"}`;
+      document.getElementById("leadText").textContent =
+        `${state.lead.name || "Siz"} uchun natija tayyor. Past ball chiqqan zonalarni kuchaytirish orqali real sotuv natijasini o‘stirish mumkin.`;
+
+      const tipsBox = document.getElementById("tipsBox");
+      tipsBox.innerHTML = meta.tips.map(t => `<li>${t}</li>`).join("");
+
+      renderBars(scores);
+      renderZones(scores);
+      renderRadar(scores);
+
+      const message = buildLeadMessage(avg, weak, strong);
+      const telegramUrl = `https://t.me/${ADMIN_TELEGRAM_USERNAME}?text=${message}`;
+      const whatsappUrl = `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${message}`;
+
+      ["telegramBtn","leadTelegramBtn"].forEach(id => {
+        document.getElementById(id).href = telegramUrl;
+      });
+      ["whatsappBtn","leadWhatsappBtn"].forEach(id => {
+        document.getElementById(id).href = whatsappUrl;
+      });
+
+      const saveData = {
+        lead: state.lead,
+        avg,
+        scores,
+        weak,
+        strong,
+        savedAt: new Date().toISOString()
+      };
+      localStorage.setItem("topSalesPremiumLead", JSON.stringify(saveData));
+    }
+
+    function openLeadPanel(){
+      const panel = document.getElementById("leadPanel");
+      panel.style.display = panel.style.display === "none" ? "block" : "block";
+      panel.scrollIntoView({behavior:"smooth", block:"center"});
+    }
+
+    function runDemo(){
+      state.lead = {
+        name:"Demo foydalanuvchi",
+        phone:"+998 90 000 00 00",
+        city:"Toshkent",
+        goal:"Sotuvni oshirish",
+        note:"Demo natija"
+      };
+      state.answers = buildQuestions().map((q, i) => ({
+        questionId:q.id,
+        category:q.category,
+        score:[10,8,6,8,4][i % 5],
+        timedOut:false
+      }));
+      showResults();
+    }
+
+    document.getElementById("openLeadBtn").addEventListener("click", openLeadPanel);
+    document.getElementById("demoBtn").addEventListener("click", runDemo);
+    document.getElementById("skipLeadBtn").addEventListener("click", () => {
+      state.lead = { name:"Mehmon", phone:"", city:"", goal:"", note:"" };
+      startQuiz();
+    });
+    document.getElementById("restartBtn").addEventListener("click", restartQuiz);
+
+    document.getElementById("leadForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const city = document.getElementById("city").value.trim();
+      const goal = document.getElementById("goal").value.trim();
+      const note = document.getElementById("note").value.trim();
+      const error = document.getElementById("leadError");
+
+      if(!name || !phone){
+        error.style.display = "block";
+        return;
+      }
+
+      error.style.display = "none";
+      state.lead = { name, phone, city, goal, note };
+      startQuiz();
+    });
+  </script>
+</body>
+</html>             
